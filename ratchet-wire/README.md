@@ -17,7 +17,7 @@ See the [root README’s hybrid setup guide and scope](../README.md#hybrid-setup
 
 Ratchet Wire demonstrates:
 
-- **Forward Secrecy**: Old messages remain secure even if current keys are compromised
+- **Forward Secrecy**: A later chain key cannot rederive earlier consumed message keys that the parties no longer retain
 - **Classical Break-in Recovery**: Fresh uncompromised DH steps can exclude a passive attacker holding an earlier state
 - **Key Ratcheting**: How ephemeral keys derive ever-changing encryption keys
 - **Out-of-Order Delivery**: Handling messages that arrive in unexpected order
@@ -34,8 +34,9 @@ Ratchet Wire demonstrates:
 - **Out of Order** — deliver a batch of messages in any order and watch Bob's
   skipped-key store fill and drain.
 - **Forward Secrecy** — steal Alice's chain key at any point and see the one-way
-  ratchet expose every *future* message key while leaving *past* ones
-  unrecoverable.
+  ratchet derive later keys in that chain. Earlier unretained keys are outside
+  that chain key’s reach. The receiver may retain skipped keys, and this browser
+  simulation does not guarantee secure erasure.
 - **Break-In Recovery** — compromise Bob's keys, then watch a DH ratchet lock the
   attacker out.
 

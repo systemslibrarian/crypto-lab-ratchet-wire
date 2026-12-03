@@ -7,7 +7,7 @@ Ratchet Wire is a browser-based demonstration of the classical Double Ratchet wi
 ## When to Use It
 
 - Use it for asynchronous end-to-end messaging systems where each message needs its own fresh encryption key, because the Double Ratchet Algorithm is designed to preserve confidentiality across long conversations.
-- Use it when you need forward secrecy and break-in recovery in a chat protocol, because compromised current state should not expose old traffic and should stop helping an attacker after a ratchet step.
+- Use it when you need forward secrecy and break-in recovery in a chat protocol, to see why a later chain key cannot derive earlier consumed keys that are no longer retained, and how a fresh uncompromised DH step can end exposure to a passive observer. A receiver may still hold skipped keys for delayed messages. JavaScript cannot guarantee secure erasure.
 - Use it for educational or prototype work that needs to illustrate X25519, HKDF-SHA256, AES-256-GCM, and Simplified X3DH together, because this demo exposes those pieces directly in the UI and source.
 - Do NOT use this demo as a production messenger, because the Simplified X3DH implementation models the identity as separate Ed25519 and X25519 keys instead of Signal's XEdDSA, omits the pre-key server and pre-key rotation, and has no persistent state management.
 
@@ -22,7 +22,7 @@ The demo lets you switch between Conversation, Session Handshake, Out of Order, 
 - **Unauthenticated identity keys.** The handshake here does verify Bob's signed pre-key against his Ed25519 identity key and aborts if that signature fails, but the identity key itself arrives in-band; without pinning or comparing it out-of-band, an active attacker who substitutes the whole bundle can still mount a man-in-the-middle on the initial session setup.
 - **Skipped-message key growth.** Out-of-order or dropped messages force the receiver to store skipped message keys; without a cap, an attacker can flood gaps and exhaust memory (a denial-of-service vector).
 - **AES-256-GCM nonce reuse.** If a per-message key and nonce pair ever repeats, GCM's confidentiality and tag-forgery resistance collapse, so each message key must be used exactly once.
-- **No post-compromise recovery without a DH step.** Forward secrecy protects past messages, but healing after a state compromise only happens once a fresh DH ratchet step runs; until then a stolen chain key keeps decrypting new messages.
+- **No post-compromise recovery without a DH step.** Forward secrecy is limited to earlier keys no longer retained. Recovery after compromise requires fresh uncompromised DH material; until then a stolen chain key keeps decrypting new messages.
 - **Weak randomness defeats the ratchet.** The whole construction depends on unpredictable X25519 key pairs; a broken RNG makes ratcheting cosmetic and exposes keys regardless of the math.
 
 ## Real-World Usage

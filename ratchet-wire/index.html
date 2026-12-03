@@ -367,7 +367,7 @@
                       <span aria-hidden="true">👋 </span>A live, end-to-end-encrypted chat between Alice and Bob
                     </p>
                     <p class="intro-cta-body">
-                      Type anything below and press <strong>Send</strong> — the message is really
+                      Enter a nonblank single-line message and press <strong>Send</strong>. The submitted text is
                       encrypted and decrypted with the Double Ratchet. Then watch the keys in the
                       <strong>Key State</strong> panel change with every message you send.
                     </p>
@@ -675,9 +675,9 @@
                 The symmetric ratchet's chain key only moves forward:
                 <code>CK[n] → CK[n+1]</code> through a one-way KDF that cannot be reversed. So an
                 attacker who steals Alice's <em>current</em> chain key can read messages from that
-                point onward — but the keys for earlier messages came from chain keys that no longer
-                exist and were deleted the instant they were used. They are unrecoverable. Move the
-                compromise point and watch what the attacker can and cannot reach.
+                point onward in that chain. The captured key cannot derive earlier keys that are no
+                longer retained. Receivers can retain skipped keys for delayed messages. This simulation
+                shows protocol state changes and makes no secure-erasure guarantee for browser memory.
               </p>
 
               <div class="fs-controls">
@@ -797,8 +797,7 @@
                     compute DH, not just public keys.
                   </li>
                   <li>
-                    <strong>Forward Secrecy:</strong> Old message keys are deleted immediately,
-                    so past messages remain secure even if the root key is compromised.
+                    <strong>Forward Secrecy:</strong> A later chain key cannot rederive consumed message keys that are no longer retained. Skipped keys remain available for delayed delivery.
                   </li>
                 </ul>
               </section>

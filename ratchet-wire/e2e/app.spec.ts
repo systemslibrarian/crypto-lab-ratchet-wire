@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 /**
@@ -168,4 +169,23 @@ test('the quiz gives instant feedback and a final score', async ({ page }) => {
 test('the signature demo rejects a pre-key changed without re-signing', async ({ page }) => {
   await page.getByRole('button', { name: /Alter a pre-key without re-signing/i }).click();
   await expect(page.locator('#mitm-result')).toContainText(/Blocked/i);
+});
+
+test('the conversation preserves exact accepted single-line message bytes', async ({ page }) => {
+  const input = page.locator('#message-input');
+  const send = page.locator('#send-btn');
+  await input.fill('   ');
+  await send.click();
+  await expect(page.locator('.message-bubble')).toHaveCount(0);
+
+  const exact = '\uFEFF  plan  界  ';
+  await input.fill(exact);
+  await send.click();
+  const bubble = page.locator('.message-bubble').first();
+  await expect(bubble).toBeVisible();
+  expect(await bubble.evaluate(element => element.lastChild?.nodeValue)).toBe(exact);
+  await expect(bubble).toHaveCSS('white-space', 'pre-wrap');
+  const resultAudit = await new AxeBuilder({ page }).include('.message-bubble')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(resultAudit.violations).toEqual([]);
 });

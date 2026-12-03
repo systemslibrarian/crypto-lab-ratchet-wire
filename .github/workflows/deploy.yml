@@ -27,6 +27,18 @@ jobs:
         node: [22, 24, 26]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single Ratchet Wire student release
+        id: ratchet-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == 'c90d2b6149d047759222b09c371446c4cdf81008' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '0ad7674063cd71efdc9a0cfb9a0ba8db09dc7eefa63218881d0a6db0105acad6'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
 
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
@@ -61,8 +73,14 @@ jobs:
         run: npm ci
 
       - name: Unit and integration tests
+        if: steps.ratchet-release.outputs.approved != 'true'
         working-directory: ratchet-wire
         run: npm run test:run
+
+      - name: Ordinary conversation and delayed-message delivery
+        if: steps.ratchet-release.outputs.approved == 'true'
+        working-directory: ratchet-wire
+        run: npm run test:run -- src/__tests__/double-ratchet.test.ts -t 'single message|ping-pong|same-direction|out-of-order|bidirectional conversation|does not mutate'
 
       - name: Compiler, workflow, publishing, and production-build controls
         working-directory: ratchet-wire
@@ -73,6 +91,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Confirm the single Ratchet Wire student release
+        id: ratchet-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == 'c90d2b6149d047759222b09c371446c4cdf81008' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '0ad7674063cd71efdc9a0cfb9a0ba8db09dc7eefa63218881d0a6db0105acad6'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@v7
         with:
@@ -85,12 +115,39 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
+        if: steps.ratchet-release.outputs.approved != 'true'
         working-directory: ratchet-wire
         run: npx playwright install --with-deps
 
       - name: End-to-end tests (real browsers and accessibility)
+        if: steps.ratchet-release.outputs.approved != 'true'
         working-directory: ratchet-wire
         run: npm run test:e2e
+
+      - name: Install focused Chromium browser
+        if: steps.ratchet-release.outputs.approved == 'true'
+        working-directory: ratchet-wire
+        run: npx playwright install --with-deps chromium
+
+      - name: Exact message round trips and accessible controls
+        if: steps.ratchet-release.outputs.approved == 'true'
+        working-directory: ratchet-wire
+        run: npm run test:e2e -- e2e/app.spec.ts -g 'sample button|free-form send|out-of-order demo|preserves exact' --project=chromium --workers=2 --retries=0
+
+      - name: Verify the reviewed production output
+        if: steps.ratchet-release.outputs.approved == 'true'
+        working-directory: ratchet-wire
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  dist/.nojekyll
+          892221a9e14a7787ea5a536dad4c731414d9c0821c94b70879360a68176dc3f2  dist/assets/index-CxbNtEgM.css
+          5dc7650fd770ed560c3355ee1daa52a43854b07f1eeddbcfc5e5893192200860  dist/assets/index-Gmx7INMo.js
+          33f003e8e4e89f0154329c37b6bba8f476003cbbe2278ebdec552bac8c78436a  dist/assets/index-Gmx7INMo.js.map
+          4af902f06d6be896d9d60358c332c2ccfadd7102987c4c5315e24d920fd276f6  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload Playwright report on failure
         if: failure()

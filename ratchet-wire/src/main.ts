@@ -195,7 +195,7 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     answer: 2,
     explain:
-      'The chain key only runs forward through a one-way KDF, so past message keys are unrecoverable — and the next DH ratchet replaces the chain entirely. Try it on the Forward Secrecy tab.',
+      'The current chain key derives later keys in this chain. It cannot derive earlier keys that the parties no longer retain. A receiver may still hold skipped keys for delayed messages.',
   },
   {
     question: 'What triggers a DH ratchet step?',
@@ -867,8 +867,8 @@ export class RatchetWireApp {
   // --- Main conversation -----------------------------------------------------
 
   private async sendMessage() {
-    const text = this.messageInput.value.trim();
-    if (!text) return;
+    const text = this.messageInput.value;
+    if (!text.trim()) return;
 
     const sender = (document.querySelector('input[name="sender"]:checked') as HTMLInputElement)
       ?.value as 'alice' | 'bob';
@@ -1010,7 +1010,7 @@ export class RatchetWireApp {
     } else {
       this.seenSymmetric = true;
       whatEl.textContent =
-        `↪ Same sender, so no DH ratchet — only the symmetric ratchet advanced. A one-time message key MK[${ev.messageNumber}] was derived and immediately deleted, and the chain key stepped forward. The root key is unchanged.`;
+        `↪ Same sender, so no DH ratchet — only the symmetric ratchet advanced. A one-time message key MK[${ev.messageNumber}] was derived for transmission and then removed from the active ratchet state. The chain key stepped forward. The root key is unchanged.`;
     }
 
     // 2. What to try next (adaptive), with a one-click action.
@@ -1424,7 +1424,7 @@ export class RatchetWireApp {
 
   /**
    * Render the forward-secrecy table. Messages before the compromise point are
-   * unrecoverable (their chain keys are gone and the KDF can't run backward);
+   * outside the reach of the captured chain key in this model;
    * messages from the compromise point onward are exposed, because the attacker
    * forward-ratchets the stolen chain key to reproduce exactly those keys —
    * until a DH ratchet replaces the chain key.
@@ -1478,13 +1478,13 @@ export class RatchetWireApp {
 
       const mk = document.createElement('code');
       mk.className = 'fs-mk';
-      mk.textContent = exposed ? `MK[${i}] ${messageKeyFps[i]}` : `MK[${i}] — used once, deleted`;
+      mk.textContent = exposed ? `MK[${i}] ${messageKeyFps[i]}` : `MK[${i}] — outside this chain key’s reach`;
 
       const verdict = document.createElement('span');
       verdict.className = 'fs-verdict';
       verdict.textContent = exposed
         ? `⚠ exposed — attacker derives ${messageKeyFps[i]}`
-        : '🔒 safe — cannot derive (one-way KDF, chain key gone)';
+        : '🔒 earlier key not derived by this captured chain key';
 
       row.append(msg, mk, verdict);
       table.appendChild(row);
@@ -1496,7 +1496,7 @@ export class RatchetWireApp {
     summary.textContent =
       `Stealing the chain key after ${compromiseAt} message${compromiseAt === 1 ? '' : 's'} exposes ` +
       `${exposedCount} future message${exposedCount === 1 ? '' : 's'} (m${compromiseAt}+) and leaves ` +
-      `${safeCount} past message${safeCount === 1 ? '' : 's'} secret. ` +
+      `${safeCount} past message${safeCount === 1 ? '' : 's'} outside this chain key’s reach. ` +
       'A DH ratchet would replace the chain key and end the exposure — that is break-in recovery.';
   }
 

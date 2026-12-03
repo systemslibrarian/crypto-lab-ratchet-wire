@@ -339,7 +339,7 @@ async function decryptAESGCM(
     key,
     ciphertext
   );
-  return new TextDecoder().decode(plaintext);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(plaintext);
 }
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
