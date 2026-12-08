@@ -55,9 +55,9 @@ Sources: [PQXDH revision 3, updated 23 January 2024](https://signal.org/docs/spe
 
 ## What the Signal/Owl proof covers
 
-Cheval and colleagues used ProVerif to analyze a symbolic model of the Double Ratchet, including out-of-order delivery. In their [Signal/Owl preprint](https://opencryptology.org/2026/3014.pdf) (submitted November 24, 2026), Singh and colleagues prove forward secrecy and post-compromise security for a computational model of Signal’s two-party protocols. In that model, the attacker chooses in advance which keys to compromise and when.
+**Research update (8 December 2026) · Preprint · model-conditional.** The ProVerif analysis above uses a symbolic model of the Double Ratchet. In [Singh, Ginesin, Gancher and Parno, ePrint 2026/3014](https://eprint.iacr.org/2026/3014) (submitted 24 November 2026), the Owl framework gives computational proofs of forward secrecy and post-compromise security for a model of Signal’s two-party protocols: X3DH, PQXDH, the Double Ratchet and SPQR. In that model the attacker commits in advance to which keys it compromises and when; the authors say the proofs do not cover fully dynamic compromise and restrict the adversary to “non-adaptive compromise” (§1, Limitations).
 
-The authors also used Verus to check 18 existing Rust functions against specifications generated from Owl. The rest of Signal’s implementation, including session storage and out-of-order message handling, falls outside that code proof. Neither study verified this browser demo.
+The authors also used Verus to check 18 existing functions in Signal’s Rust code (libsignal and SPQR) against specifications generated from their Owl models (§7.2). They state that the code for session storage and for out-of-order messages is not verified, and that the guarantee relies on the surrounding code passing state between the verified routines unchanged (§6). Neither analysis verifies this browser demo.
 
 ## How to Run Locally
 
