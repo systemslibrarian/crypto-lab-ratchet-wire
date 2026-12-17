@@ -32,6 +32,21 @@ const removeOwlNote = () => {
   }
 };
 
+/**
+ * Makes `innerText` engine-independent. `innerText` of a `<select>` is not
+ * interoperable: Chromium includes every `<option>` label, Firefox and WebKit
+ * include none. The baseline was taken in Chromium, so each select is replaced
+ * by inline text listing its options in order, which is what Chromium already
+ * reports. The option labels stay covered in every engine.
+ */
+const flattenSelects = () => {
+  for (const sel of [...document.querySelectorAll('select')]) {
+    const span = document.createElement('span');
+    span.textContent = ` ${[...sel.options].map((o) => o.text).join(' ')} `;
+    sel.replaceWith(span);
+  }
+};
+
 /** Per-load random values (key digests, identity fingerprint) are masked. */
 const normalise = (s: string) =>
   s
@@ -92,7 +107,9 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
   test('(e) lab outputs are unchanged apart from the note', async ({ page }) => {
     const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
     await page.waitForTimeout(800);
-    const raw = await page.evaluate(`(${removeOwlNote.toString()})(), document.body.innerText`);
+    const raw = await page.evaluate(
+      `(${removeOwlNote.toString()})(), (${flattenSelects.toString()})(), document.body.innerText`,
+    );
     const all = await page.evaluate(`document.body.textContent`);
     const sha = (s: string) => createHash('sha256').update(normalise(s)).digest('hex');
     expect(sha(String(raw))).toBe(baseline.sha256);

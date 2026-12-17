@@ -185,6 +185,13 @@ test('the conversation preserves exact accepted single-line message bytes', asyn
   await expect(bubble).toBeVisible();
   expect(await bubble.evaluate(element => element.lastChild?.nodeValue)).toBe(exact);
   await expect(bubble).toHaveCSS('white-space', 'pre-wrap');
+  // The message row fades in (`slideIn`, 0.3s, opacity 0 -> 1) and this suite
+  // does not emulate reduced motion. Audit the settled bubble: mid-fade, axe
+  // blends the translucent bubble into the panel and reports a contrast that
+  // no reader sees once the message has appeared.
+  await page.locator('.message').first().evaluate((row) =>
+    Promise.all(row.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => undefined),
+  );
   const resultAudit = await new AxeBuilder({ page }).include('.message-bubble')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(resultAudit.violations).toEqual([]);
