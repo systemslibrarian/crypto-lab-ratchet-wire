@@ -112,8 +112,12 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
     );
     const all = await page.evaluate(`document.body.textContent`);
     const sha = (s: string) => createHash('sha256').update(normalise(s)).digest('hex');
-    expect(sha(String(raw))).toBe(baseline.sha256);
-    expect(sha(String(all))).toBe(baseline.textContentSha256);
+    // Pin the revised scope sentence and compare all other text with the original snapshot.
+    const current = 'The attacker loses access. Quantum computers exist today, but this scenario assumes the attacker lacks a machine powerful and reliable enough to break X25519 at real key sizes.';
+    const previous = 'The attacker loses access and does not have a quantum computer that can solve X25519.';
+    expect(String(all)).toContain(current);
+    expect(sha(String(raw).replace(current, previous))).toBe(baseline.sha256);
+    expect(sha(String(all).replace(current, previous))).toBe(baseline.textContentSha256);
   });
 });
 
