@@ -107,6 +107,26 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
   test('(e) lab outputs are unchanged apart from the note', async ({ page }) => {
     const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
     await page.waitForTimeout(800);
+    const references = JSON.parse(readFileSync(join(here, '..', 'src', 'reading.json'), 'utf8')) as {
+      label: string; citation: string; doi: string | null; note: string;
+      officialSource?: string; linkLabel?: string;
+    }[];
+    const reading = page.locator('#further-reading');
+    await expect(reading).toBeVisible();
+    expect(await reading.evaluate(el => el.closest('main, details, [hidden]'))).toBeNull();
+    await expect(reading.locator('li')).toHaveCount(references.length);
+    for (const [i, reference] of references.entries()) {
+      const item = reading.locator('li').nth(i);
+      const linkText = reference.doi ? `doi:${reference.doi}` : reference.linkLabel!;
+      const href = reference.doi ? `https://doi.org/${reference.doi}` : reference.officialSource!;
+      await expect(item.locator('a')).toHaveAttribute('href', href);
+      await expect(item.locator('a')).toHaveText(linkText);
+      expect((await item.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+        `${reference.label}. ${reference.citation} ${linkText}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
+      );
+    }
+    // Verify every added reference, then retain the original page-copy snapshot.
+    await reading.evaluate(el => el.remove());
     const raw = await page.evaluate(
       `(${removeOwlNote.toString()})(), (${flattenSelects.toString()})(), document.body.innerText`,
     );
