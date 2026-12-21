@@ -1,0 +1,37 @@
+[
+  {
+    "label": "Double Ratchet specification",
+    "citation": "Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04.",
+    "doi": null,
+    "catalogId": "CL18655",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://signal.org/docs/specifications/doubleratchet/",
+    "linkLabel": "Official specification",
+    "noDoiReason": "No DOI is displayed for the cited specification; its official source and revision metadata are retained.",
+    "note": "Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions."
+  },
+  {
+    "label": "X25519 primitive",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-21",
+    "note": "The curve function used by the classical ratchet."
+  },
+  {
+    "label": "HKDF primitive",
+    "citation": "Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-21",
+    "note": "The key-derivation function for the root and message-key chains."
+  },
+  {
+    "label": "Hybrid setup component",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped."
+  }
+]

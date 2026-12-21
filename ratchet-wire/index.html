@@ -1128,7 +1128,22 @@ SK = HKDF( DH1 ‖ DH2 ‖ DH3 ‖ DH4 )  ← DH4 uses the one-time pre-key
       is 6.0:1 on the light background and ~7:1 on the dark one, and the links
       keep --color-alice at full strength (4.75:1 light, 9.7:1 dark).
     -->
-    <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 2rem;">
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
+    <ul role="list">
+      <li role="listitem"><strong>Double Ratchet specification.</strong> Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04. <a href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener noreferrer">Official specification</a>. Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions.</li>
+      <li role="listitem"><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The curve function used by the classical ratchet.</li>
+      <li role="listitem"><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The key-derivation function for the root and message-key chains.</li>
+      <li role="listitem"><strong>Hybrid setup component.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+<footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 2rem;">
       <p style="margin:0 0 0.5rem;">Related demos:
         <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">crypto-lab-x3dh-wire</a>,
         <a href="https://systemslibrarian.github.io/crypto-lab-mls-group/">crypto-lab-mls-group</a>,
