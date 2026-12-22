@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:13:44.929232+00:00",
+  "checkedUtc": "2026-12-22T01:22:55.445282+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -56,6 +56,24 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
       "note": null
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": "CL11469",
+      "checkedUtc": "2026-12-22T01:22:55.445259+00:00",
+      "catalogRowAtCheck": 35035,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
   ],
   "otherReferences": [
@@ -83,5 +101,44 @@
       "catalogYearAtCheck": 2025,
       "editionNote": "Official revision 4 metadata checked; bytes of the catalog’s stored copy were not compared."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:22:55.445280+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC7748",
+        "catalogId": "CL18696",
+        "catalogRowAtCheck": 43729,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The curve function used by the classical ratchet."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The key-derivation function for the root and message-key chains."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.203",
+        "catalogId": "CL11489",
+        "catalogRowAtCheck": 35055,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog selection of original construction papers and authoritative specifications for the components actually used. Bibliography-only work; scientific and rollout acceptance states unchanged."
 }

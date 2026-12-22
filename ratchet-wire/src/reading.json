@@ -33,5 +33,13 @@
     "catalogId": "CL11489",
     "checkedUtc": "2026-12-21",
     "note": "The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped."
+  },
+  {
+    "label": "GCM authenticated encryption",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-22",
+    "note": "The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability."
   }
 ]
