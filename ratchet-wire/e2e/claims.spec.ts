@@ -129,6 +129,17 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
     await reading.evaluate(el => el.remove());
     // Related demos is generated from src/related.json like the reading list, so it is outside the snapshot too.
     await page.locator('.related-demos').evaluate(el => el.remove());
+    // The shared page layout's own text is pinned here and then left out of the snapshot: the scripture
+    // footer, which replaced the old footer (its related-demo links are now Related demos), and the
+    // strip's two-digit exhibit numbers. The baseline is the pre-layout page with its old footer removed.
+    const footer = page.locator('footer.scripture-footer');
+    await expect(footer).toHaveCount(1);
+    expect((await footer.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+      'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
+    );
+    await expect(page.locator('.exhibit-strip-num')).toHaveText(['01', '02', '03', '04', '05', '06', '07', '08']);
+    await footer.evaluate(el => el.remove());
+    await page.evaluate(() => document.querySelectorAll('.exhibit-strip-num').forEach((n) => n.remove()));
     const raw = await page.evaluate(
       `(${removeOwlNote.toString()})(), (${flattenSelects.toString()})(), document.body.innerText`,
     );

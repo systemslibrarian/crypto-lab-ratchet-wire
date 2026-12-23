@@ -197,19 +197,19 @@
 
       <div class="container">
         <nav class="tabs" aria-label="Demo sections">
-          <div role="tablist" aria-label="Demo tabs">
+          <div role="tablist" class="exhibit-strip" aria-label="Demo tabs">
             <button
-              class="tab-btn active"
+              class="tab-btn exhibit-strip-item active"
               data-tab="conversation"
               role="tab"
               id="tab-conversation"
               aria-selected="true"
               aria-controls="conversation"
             >
-              Conversation
+              <span class="exhibit-strip-num" aria-hidden="true">01</span> Conversation
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="x3dh"
               role="tab"
               id="tab-x3dh"
@@ -217,10 +217,10 @@
               aria-controls="x3dh"
               tabindex="-1"
             >
-              Session Handshake
+              <span class="exhibit-strip-num" aria-hidden="true">02</span> Session Handshake
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="ooo"
               role="tab"
               id="tab-ooo"
@@ -228,10 +228,10 @@
               aria-controls="ooo"
               tabindex="-1"
             >
-              Out of Order
+              <span class="exhibit-strip-num" aria-hidden="true">03</span> Out of Order
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="state"
               role="tab"
               id="tab-state"
@@ -239,10 +239,10 @@
               aria-controls="state"
               tabindex="-1"
             >
-              Ratchet State
+              <span class="exhibit-strip-num" aria-hidden="true">04</span> Ratchet State
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="fs"
               role="tab"
               id="tab-fs"
@@ -250,10 +250,10 @@
               aria-controls="fs"
               tabindex="-1"
             >
-              Forward Secrecy
+              <span class="exhibit-strip-num" aria-hidden="true">05</span> Forward Secrecy
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="compromise"
               role="tab"
               id="tab-compromise"
@@ -261,10 +261,10 @@
               aria-controls="compromise"
               tabindex="-1"
             >
-              Break-In Recovery
+              <span class="exhibit-strip-num" aria-hidden="true">06</span> Break-In Recovery
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="about"
               role="tab"
               id="tab-about"
@@ -272,10 +272,10 @@
               aria-controls="about"
               tabindex="-1"
             >
-              How It Works
+              <span class="exhibit-strip-num" aria-hidden="true">07</span> How It Works
             </button>
             <button
-              class="tab-btn"
+              class="tab-btn exhibit-strip-item"
               data-tab="quiz"
               role="tab"
               id="tab-quiz"
@@ -283,7 +283,7 @@
               aria-controls="quiz"
               tabindex="-1"
             >
-              Test Yourself
+              <span class="exhibit-strip-num" aria-hidden="true">08</span> Test Yourself
             </button>
           </div>
         </nav>
@@ -1114,21 +1114,8 @@ SK = HKDF( DH1 ‖ DH2 ‖ DH3 ‖ DH4 )  ← DH4 uses the one-time pre-key
           </div>
         </main>
       </div>
-    </div>
 
-    <!-- Screen reader announcements -->
-    <div id="sr-announcements" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
-
-    <!--
-      No `opacity` on this footer. It used to carry `opacity: 0.7`, which fades
-      the TEXT and its backdrop is not faded with it, so the five related-demo
-      links composited to rgb(80, 148, 228) on rgb(246, 248, 250) — 2.95:1, under
-      the 4.5:1 that SC 1.4.3 requires, in the light theme. The recessed look is
-      kept with a colour that is measured rather than derived: --color-text-secondary
-      is 6.0:1 on the light background and ~7:1 on the dark one, and the links
-      keep --color-alice at full strength (4.75:1 light, 9.7:1 dark).
-    -->
-    <!-- BEGIN GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
@@ -1164,15 +1151,13 @@ SK = HKDF( DH1 ‖ DH2 ‖ DH3 ‖ DH4 )  ← DH4 uses the one-time pre-key
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 2rem;">
-      <p style="margin:0 0 0.5rem;">Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">crypto-lab-x3dh-wire</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-mls-group/">crypto-lab-mls-group</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">crypto-lab-noise-pipe</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">crypto-lab-key-exchange</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">crypto-lab-ssh-handshake</a></p>
-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-    </footer>
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
+
+    <!-- Screen reader announcements -->
+    <div id="sr-announcements" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

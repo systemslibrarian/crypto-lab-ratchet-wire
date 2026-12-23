@@ -358,8 +358,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  * The shapes at risk here are the two `.comparison-table` wrappers on the About
  * tab, the `.stats` grid at `repeat(2, 1fr)` (each track takes its min-content
  * as its automatic minimum), the `.ooo-layout` and `.x3dh-terms` grids, the
- * 16-hex `.state-value` and `.fs-mk` runs, and the eight-button `.tabs` row,
- * which is `overflow-x: auto` and genuinely scrolls at 380px.
+ * 16-hex `.state-value` and `.fs-mk` runs, and the eight-cell exhibit strip,
+ * which must fit the column: one row on a desktop, two columns below 760px.
  */
 export async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {
   const overflow = await page.evaluate(() => {
@@ -370,7 +370,7 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // wide box inside an `overflow: auto` wrapper has a huge bounding rect but
     // is clipped by its scroller and contributes nothing to the document's
     // scroll width — naming it sends you off fixing the wrong element. Both
-    // `.comparison-table` wrappers and the `.tabs` strip are such decoys here.
+    // `.comparison-table` wrappers are such decoys here.
     const clipped = (el: Element): boolean => {
       let n = el.parentElement
       while (n && n !== doc) {

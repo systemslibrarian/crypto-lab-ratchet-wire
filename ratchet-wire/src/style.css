@@ -102,8 +102,17 @@ html[data-theme='light'] .btn-success:hover:not(:disabled) {
 }
 
 html, body {
-  height: 100%;
   width: 100%;
+}
+
+html {
+  height: 100%;
+}
+
+/* min-height, not height: a body fixed at one viewport tall is the sticky top
+   bar's containing block, so the bar stopped sticking after the first screen. */
+body {
+  min-height: 100%;
 }
 
 body {
@@ -179,16 +188,21 @@ a:hover {
 }
 
 /* ---- Layout ---- */
+/*
+ * The content column. The hero, the exhibit strip, the exhibits and the end of
+ * the page (Further reading, Related demos, the scripture footer) all sit in
+ * #app, so they share these left and right edges at every width.
+ */
 #app {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh; /* dynamic viewport height for mobile browsers */
+  width: min(1180px, 100% - 2rem - var(--safe-left) - var(--safe-right));
+  margin-inline: auto;
 }
 
 .header {
-  background-color: var(--color-bg-light);
-  padding: 1.5rem;
   padding-top: calc(3.75rem + var(--safe-top));
   color: var(--color-text);
   border-bottom: 1px solid var(--color-border);
@@ -216,7 +230,7 @@ a:hover {
 .header-action {
   position: absolute;
   top: calc(1rem + var(--safe-top));
-  left: calc(1rem + var(--safe-left));
+  left: 0;
   min-height: 2.6rem;
   padding: 0 0.9rem;
   border-radius: 999px;
@@ -274,58 +288,67 @@ a:hover {
   overflow: hidden;
 }
 
-/* ---- Tabs ---- */
-.tabs {
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg-light);
-  padding: 0 var(--safe-left, 0.5rem);
-  padding-right: var(--safe-right, 0.5rem);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;          /* Firefox */
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;                  /* Chrome/Safari */
-}
-
-.tabs [role="tablist"] {
-  display: flex;
+/* ---- Exhibit strip: the tab list, one row of equal cells (two columns on a phone) ---- */
+/* --strip-line is the cell boundary: the control-border token, 4.12:1 on the page and 3.76:1 on a cell.
+   Each cell draws its own top and left line and the list draws the right and bottom edge, so every cell
+   keeps a 3:1 edge. They are real borders rather than an inset shadow because e2e/nontext.ts measures a
+   control's painted borders and fill, and a box-shadow is invisible to it. */
+.exhibit-strip { --strip-line: var(--color-control-border); margin: 1.25rem 0; }
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 0;
-  min-width: max-content;        /* prevent tab wrapping */
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.tab-btn {
-  min-height: var(--tap-min);
-  padding: 0.75rem 1.25rem;
-  background: none;
-  border: none;
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
   border-bottom: 3px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-  font-family: var(--font-sans);
-  white-space: nowrap;
-}
-
-.tab-btn:hover {
+  border-radius: 0;
+  background: var(--color-bg-light);
   color: var(--color-text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-
-.tab-btn[aria-selected="true"] {
-  color: var(--color-alice);
-  border-bottom-color: var(--color-alice);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--color-text-secondary); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--color-alice) 8%, var(--color-bg-light)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--color-alice); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--color-alice); }
+@media (max-width: 760px) {
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ---- Tab panels ---- */
+/* No side padding: the exhibits use the full content column, the same edges as
+   the setup panel above them and Further reading below. scroll-margin-top
+   brings a chosen panel's top to just under the sticky top bar. */
 .tab-content {
   flex: 1;
   overflow-y: auto;
-  padding: 1.5rem;
-  padding-left: calc(1.5rem + var(--safe-left));
-  padding-right: calc(1.5rem + var(--safe-right));
+  padding: 1.5rem 0;
+  scroll-margin-top: calc(4.75rem + var(--safe-top));
   animation: fadeIn 0.2s;
 }
 
@@ -1795,9 +1818,7 @@ a:hover {
 /* Tablet */
 @media (max-width: 768px) {
   .tab-content {
-    padding: 1rem;
-    padding-left: calc(1rem + var(--safe-left));
-    padding-right: calc(1rem + var(--safe-right));
+    padding: 1rem 0;
   }
 
   .state-panel {
@@ -1812,7 +1833,6 @@ a:hover {
 /* Small phones */
 @media (max-width: 480px) {
   .header {
-    padding: 1rem;
     padding-top: calc(3.25rem + var(--safe-top));
   }
 
@@ -1823,21 +1843,14 @@ a:hover {
 
   .header-action {
     top: calc(0.75rem + var(--safe-top));
-    left: calc(0.75rem + var(--safe-left));
+    left: 0;
     min-height: 2.2rem;
     padding: 0 0.7rem;
     font-size: 0.8rem;
   }
 
   .tab-content {
-    padding: 0.75rem;
-    padding-left: calc(0.75rem + var(--safe-left));
-    padding-right: calc(0.75rem + var(--safe-right));
-  }
-
-  .tab-btn {
-    padding: 0.75rem 0.875rem;
-    font-size: 0.8125rem;
+    padding: 0.75rem 0;
   }
 
   .message-bubble {
@@ -1901,7 +1914,7 @@ a:hover {
     border: 2px solid ButtonText;
   }
 
-  .tab-btn[aria-selected="true"] {
+  .exhibit-strip-item[aria-selected="true"] {
     border-bottom: 3px solid Highlight;
     color: Highlight;
   }
@@ -1939,19 +1952,39 @@ a:hover {
 #setup-status { color: var(--color-text); }
 #kem-tamper-result { margin-top: .75rem; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---- The end of the page: Further reading, Related demos, the scripture footer ----
+   Generated blocks (scripts/reading-sync.mjs) in #app's content column, after <main>.
+   Mapping: --border → --color-border, --surface → --color-bg-light,
+   --text-dim → --color-text-secondary, --accent → --color-alice. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--color-bg-light);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--color-alice); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--color-text-secondary); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-alice);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--color-alice); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 calc(2.5rem + var(--safe-bottom)); border-top: 1px solid var(--color-border); color: var(--color-text-secondary); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

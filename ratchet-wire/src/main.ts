@@ -470,7 +470,10 @@ export class RatchetWireApp {
     });
 
     this.tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => this.switchTab(btn.dataset.tab!));
+      btn.addEventListener('click', () => {
+        this.switchTab(btn.dataset.tab!);
+        this.revealPanel(btn.dataset.tab!);
+      });
     });
 
     // Arrow-key navigation within the tablist (WCAG tabs pattern).
@@ -1284,6 +1287,20 @@ export class RatchetWireApp {
       tooth.setAttribute('title', `Step ${i + 1}: ${state}`);
       container.appendChild(tooth);
     }
+  }
+
+  /**
+   * A click on a strip cell brings the chosen panel's top to just under the
+   * sticky top bar (`scroll-margin-top` on `.tab-content`). Arrow keys, the
+   * guided tour and the coach switch tabs without scrolling, so the focused
+   * tab or the tour stays in view.
+   */
+  private revealPanel(tabName: string) {
+    const panel = document.getElementById(tabName);
+    if (!panel || typeof panel.scrollIntoView !== 'function') return;
+    const reduce =
+      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }
 
   private switchTab(tabName: string) {
