@@ -68,25 +68,17 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-pqxdh-wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) — isolate hybrid handshake steps, ciphertext tampering and classical versus quantum attack models.
-- [crypto-lab-x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) — the full X3DH initial key agreement that seeds a Double Ratchet session.
-- [crypto-lab-mls-group](https://systemslibrarian.github.io/crypto-lab-mls-group/) — TreeKEM group messaging with forward secrecy, the multi-party counterpart to the two-party ratchet.
-- [crypto-lab-noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) — Noise handshake patterns over X25519 and HKDF, a related session-setup framework.
-- [crypto-lab-key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — Diffie-Hellman, ECDH, and X25519 fundamentals underlying the DH ratchet.
-- [crypto-lab-ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) — X25519 + Ed25519 session establishment in a different transport protocol.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Double Ratchet specification.** Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04. [Official specification](https://signal.org/docs/specifications/doubleratchet/). Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions.
+- **First security analysis of Signal.** Katriel Cohn-Gordon, Cas Cremers, Benjamin Dowling, Luke Garratt, Douglas Stebila. A Formal Security Analysis of the Signal Messaging Protocol. IEEE European Symposium on Security and Privacy (EuroS&P), 2017. [doi:10.1109/eurosp.2017.27](https://doi.org/10.1109/eurosp.2017.27). Models Signal’s key agreement and Double Ratchet as a multi-stage key exchange whose ratcheting gives post-compromise security, the property the Break-In Recovery exhibit shows, and proves the protocol’s core secure in that model.
+- **Attacks on the Double Ratchet’s forward secrecy.** Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026. [doi:10.1109/sp63933.2026.00120](https://doi.org/10.1109/sp63933.2026.00120). Analyses the whole Double Ratchet, out-of-order delivery included, proves post-compromise security, and reports three attacks, one in the specification and two in Signal’s main implementation, that weakened or broke forward secrecy and were then fixed; the research note under How It Works says where this lab stands on each.
+- **Clone attack on post-compromise security in deployed apps.** Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. ACM Conference on Computer and Communications Security (CCS), 2020. [doi:10.1145/3372297.3423354](https://doi.org/10.1145/3372297.3423354). Steals a user’s full state, identity keys included, and finds that most deployed Double Ratchet apps still let the clone impersonate the user, the gap between the protocol-level recovery of the Break-In Recovery exhibit and real apps; it then gives a modified ratchet that detects cloning.
+- **Off-the-Record Messaging, the forerunner.** Nikita Borisov, Ian Goldberg, Eric Brewer. Off-the-Record Communication, or, Why Not To Use PGP. ACM Workshop on Privacy in the Electronic Society (WPES), 2004. [doi:10.1145/1029179.1029200](https://doi.org/10.1145/1029179.1029200). Argues that private conversations need perfect forward secrecy and repudiability rather than long-lived keys, and presents the off-the-record messaging protocol that this lab’s credits name as the Double Ratchet’s forerunner.
 - **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The curve function used by the classical ratchet.
 - **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The key-derivation function for the root and message-key chains.
 - **Hybrid setup component.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped.
@@ -95,3 +87,22 @@ npm run dev
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `ratchet-wire/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](ratchet-wire/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+- [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

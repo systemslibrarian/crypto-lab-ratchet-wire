@@ -11,6 +11,38 @@
     "note": "Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions."
   },
   {
+    "label": "First security analysis of Signal",
+    "citation": "Katriel Cohn-Gordon, Cas Cremers, Benjamin Dowling, Luke Garratt, Douglas Stebila. A Formal Security Analysis of the Signal Messaging Protocol. IEEE European Symposium on Security and Privacy (EuroS&P), 2017.",
+    "doi": "10.1109/eurosp.2017.27",
+    "catalogId": "CL241",
+    "checkedUtc": "2026-12-23",
+    "note": "Models Signal’s key agreement and Double Ratchet as a multi-stage key exchange whose ratcheting gives post-compromise security, the property the Break-In Recovery exhibit shows, and proves the protocol’s core secure in that model."
+  },
+  {
+    "label": "Attacks on the Double Ratchet’s forward secrecy",
+    "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026.",
+    "doi": "10.1109/sp63933.2026.00120",
+    "catalogId": "CL091",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses the whole Double Ratchet, out-of-order delivery included, proves post-compromise security, and reports three attacks, one in the specification and two in Signal’s main implementation, that weakened or broke forward secrecy and were then fixed; the research note under How It Works says where this lab stands on each."
+  },
+  {
+    "label": "Clone attack on post-compromise security in deployed apps",
+    "citation": "Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. ACM Conference on Computer and Communications Security (CCS), 2020.",
+    "doi": "10.1145/3372297.3423354",
+    "catalogId": "CL12131",
+    "checkedUtc": "2026-12-23",
+    "note": "Steals a user’s full state, identity keys included, and finds that most deployed Double Ratchet apps still let the clone impersonate the user, the gap between the protocol-level recovery of the Break-In Recovery exhibit and real apps; it then gives a modified ratchet that detects cloning."
+  },
+  {
+    "label": "Off-the-Record Messaging, the forerunner",
+    "citation": "Nikita Borisov, Ian Goldberg, Eric Brewer. Off-the-Record Communication, or, Why Not To Use PGP. ACM Workshop on Privacy in the Electronic Society (WPES), 2004.",
+    "doi": "10.1145/1029179.1029200",
+    "catalogId": "CL18609",
+    "checkedUtc": "2026-12-23",
+    "note": "Argues that private conversations need perfect forward secrecy and repudiability rather than long-lived keys, and presents the off-the-record messaging protocol that this lab’s credits name as the Double Ratchet’s forerunner."
+  },
+  {
     "label": "X25519 primitive",
     "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
     "doi": "10.17487/RFC7748",

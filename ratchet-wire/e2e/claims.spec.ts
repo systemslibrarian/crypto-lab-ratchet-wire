@@ -127,6 +127,8 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
     }
     // Verify every added reference, then retain the original page-copy snapshot.
     await reading.evaluate(el => el.remove());
+    // Related demos is generated from src/related.json like the reading list, so it is outside the snapshot too.
+    await page.locator('.related-demos').evaluate(el => el.remove());
     const raw = await page.evaluate(
       `(${removeOwlNote.toString()})(), (${flattenSelects.toString()})(), document.body.innerText`,
     );

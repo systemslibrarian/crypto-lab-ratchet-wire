@@ -1132,17 +1132,37 @@ SK = HKDF( DH1 ‖ DH2 ‖ DH3 ‖ DH4 )  ← DH4 uses the one-time pre-key
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Double Ratchet specification.</strong> Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04. <a href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener noreferrer">Official specification</a>. Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions.</li>
-      <li role="listitem"><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The curve function used by the classical ratchet.</li>
-      <li role="listitem"><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The key-derivation function for the root and message-key chains.</li>
-      <li role="listitem"><strong>Hybrid setup component.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped.</li>
-      <li role="listitem"><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability.</li>
+      <li><strong>Double Ratchet specification.</strong> Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04. <a href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener noreferrer">Official specification</a>. Sections 2–3 describe the classical Double Ratchet used by this model. The specification also contains separately scoped later constructions.</li>
+      <li><strong>First security analysis of Signal.</strong> Katriel Cohn-Gordon, Cas Cremers, Benjamin Dowling, Luke Garratt, Douglas Stebila. A Formal Security Analysis of the Signal Messaging Protocol. IEEE European Symposium on Security and Privacy (EuroS&amp;P), 2017. <a href="https://doi.org/10.1109/eurosp.2017.27" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp.2017.27</a>. Models Signal’s key agreement and Double Ratchet as a multi-stage key exchange whose ratcheting gives post-compromise security, the property the Break-In Recovery exhibit shows, and proves the protocol’s core secure in that model.</li>
+      <li><strong>Attacks on the Double Ratchet’s forward secrecy.</strong> Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&amp;P), 2026. <a href="https://doi.org/10.1109/sp63933.2026.00120" target="_blank" rel="noopener noreferrer">doi:10.1109/sp63933.2026.00120</a>. Analyses the whole Double Ratchet, out-of-order delivery included, proves post-compromise security, and reports three attacks, one in the specification and two in Signal’s main implementation, that weakened or broke forward secrecy and were then fixed; the research note under How It Works says where this lab stands on each.</li>
+      <li><strong>Clone attack on post-compromise security in deployed apps.</strong> Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. ACM Conference on Computer and Communications Security (CCS), 2020. <a href="https://doi.org/10.1145/3372297.3423354" target="_blank" rel="noopener noreferrer">doi:10.1145/3372297.3423354</a>. Steals a user’s full state, identity keys included, and finds that most deployed Double Ratchet apps still let the clone impersonate the user, the gap between the protocol-level recovery of the Break-In Recovery exhibit and real apps; it then gives a modified ratchet that detects cloning.</li>
+      <li><strong>Off-the-Record Messaging, the forerunner.</strong> Nikita Borisov, Ian Goldberg, Eric Brewer. Off-the-Record Communication, or, Why Not To Use PGP. ACM Workshop on Privacy in the Electronic Society (WPES), 2004. <a href="https://doi.org/10.1145/1029179.1029200" target="_blank" rel="noopener noreferrer">doi:10.1145/1029179.1029200</a>. Argues that private conversations need perfect forward secrecy and repudiability rather than long-lived keys, and presents the off-the-record messaging protocol that this lab’s credits name as the Double Ratchet’s forerunner.</li>
+      <li><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The curve function used by the classical ratchet.</li>
+      <li><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The key-derivation function for the root and message-key chains.</li>
+      <li><strong>Hybrid setup component.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped.</li>
+      <li><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/">PQXDH Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mls-group/">MLS Group</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">Key Exchange</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">SSH Handshake</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 2rem;">
       <p style="margin:0 0 0.5rem;">Related demos:

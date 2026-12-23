@@ -74,6 +74,81 @@
       "checkedUtc": "2026-12-22T01:22:55.445259+00:00",
       "catalogRowAtCheck": 35035,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "catalogId": "CL241",
+      "doi": "10.1109/eurosp.2017.27",
+      "title": "A Formal Security Analysis of the Signal Messaging Protocol",
+      "authors": [
+        "Katriel Cohn-Gordon",
+        "Cas J. F. Cremers",
+        "Benjamin Dowling",
+        "Luke Garratt",
+        "Douglas Stebila"
+      ],
+      "year": 2017,
+      "venue": "IEEE European Symposium on Security and Privacy (EuroS&P)",
+      "pages": "451-466",
+      "citation": "Katriel Cohn-Gordon, Cas Cremers, Benjamin Dowling, Luke Garratt, Douglas Stebila. A Formal Security Analysis of the Signal Messaging Protocol. IEEE European Symposium on Security and Privacy (EuroS&P), 2017.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2017.27",
+      "abstractChecked": "OpenAlex abstract read; the Further reading note claims nothing beyond it.",
+      "catalogIdentityStatus": "Master Catalog row CL241 lists the IACR ePrint 2016/1013 version (year 2016, no DOI); title and first author match OpenAlex. The published EuroS&P 2017 version is cited by its DOI."
+    },
+    {
+      "catalogId": "CL091",
+      "doi": "10.1109/sp63933.2026.00120",
+      "title": "Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs",
+      "authors": [
+        "Vincent Cheval",
+        "Charlie Jacomme",
+        "Jessica Richards"
+      ],
+      "year": 2026,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "pages": "1522-1538",
+      "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp63933.2026.00120",
+      "abstractChecked": "OpenAlex abstract read; the Further reading note claims nothing beyond it.",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL091 (ePrint 2026/727) on 2026-12-23."
+    },
+    {
+      "catalogId": "CL12131",
+      "doi": "10.1145/3372297.3423354",
+      "title": "Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice",
+      "authors": [
+        "Cas J. F. Cremers",
+        "Jaiden Fairoze",
+        "Benjamin Kiesl",
+        "Aurora Naska"
+      ],
+      "year": 2020,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1481-1495",
+      "citation": "Cas Cremers, Jaiden Fairoze, Benjamin Kiesl, Aurora Naska. Clone Detection in Secure Messaging: Improving Post-Compromise Security in Practice. ACM Conference on Computer and Communications Security (CCS), 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3423354",
+      "abstractChecked": "OpenAlex abstract read; the Further reading note claims nothing beyond it.",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL12131 on 2026-12-23."
+    },
+    {
+      "catalogId": "CL18609",
+      "doi": "10.1145/1029179.1029200",
+      "title": "Off-the-record communication, or, why not to use PGP",
+      "authors": [
+        "Nikita Borisov",
+        "Ian Goldberg",
+        "Eric A. Brewer"
+      ],
+      "year": 2004,
+      "venue": "ACM Workshop on Privacy in the Electronic Society (WPES)",
+      "pages": "77-84",
+      "citation": "Nikita Borisov, Ian Goldberg, Eric Brewer. Off-the-Record Communication, or, Why Not To Use PGP. ACM Workshop on Privacy in the Electronic Society (WPES), 2004.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1029179.1029200",
+      "abstractChecked": "OpenAlex abstract read; the note’s link to the Double Ratchet is the lab’s own credit line, not a claim of the abstract.",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL18609 on 2026-12-23. Replaces the hand-written README link to the OTR project site."
     }
   ],
   "otherReferences": [
@@ -137,8 +212,54 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability."
+      },
+      {
+        "doi": "10.1109/eurosp.2017.27",
+        "catalogId": "CL241",
+        "identityStatus": "Master Catalog row CL241 lists the IACR ePrint 2016/1013 version (year 2016, no DOI); title and first author match OpenAlex. The published EuroS&P 2017 version is cited by its DOI.",
+        "selectionReason": "Models Signal’s key agreement and Double Ratchet as a multi-stage key exchange whose ratcheting gives post-compromise security, the property the Break-In Recovery exhibit shows, and proves the protocol’s core secure in that model.",
+        "role": "analysis"
+      },
+      {
+        "doi": "10.1109/sp63933.2026.00120",
+        "catalogId": "CL091",
+        "identityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL091 (ePrint 2026/727) on 2026-12-23.",
+        "selectionReason": "Analyses the whole Double Ratchet, out-of-order delivery included, proves post-compromise security, and reports three attacks, one in the specification and two in Signal’s main implementation, that weakened or broke forward secrecy and were then fixed; the research note under How It Works says where this lab stands on each.",
+        "role": "attack"
+      },
+      {
+        "doi": "10.1145/3372297.3423354",
+        "catalogId": "CL12131",
+        "identityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL12131 on 2026-12-23.",
+        "selectionReason": "Steals a user’s full state, identity keys included, and finds that most deployed Double Ratchet apps still let the clone impersonate the user, the gap between the protocol-level recovery of the Break-In Recovery exhibit and real apps; it then gives a modified ratchet that detects cloning.",
+        "role": "implementation-attack"
+      },
+      {
+        "doi": "10.1145/1029179.1029200",
+        "catalogId": "CL18609",
+        "identityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL18609 on 2026-12-23. Replaces the hand-written README link to the OTR project site.",
+        "selectionReason": "Argues that private conversations need perfect forward secrecy and repudiability rather than long-lived keys, and presents the off-the-record messaging protocol that this lab’s credits name as the Double Ratchet’s forerunner.",
+        "role": "origin"
       }
     ]
   },
-  "enrichmentScope": "Minimum-four catalog selection of original construction papers and authoritative specifications for the components actually used. Bibliography-only work; scientific and rollout acceptance states unchanged."
+  "enrichmentScope": "Minimum-four catalog selection of original construction papers and authoritative specifications for the components actually used. Bibliography-only work; scientific and rollout acceptance states unchanged.",
+  "researchPass": {
+    "checkedUtc": "2026-12-23",
+    "scope": "Research and attack papers added to Further reading: the first formal analysis of Signal, the 2026 formal analysis that found three forward-secrecy attacks on the Double Ratchet, the clone attack on post-compromise security in deployed apps, and the off-the-record messaging paper. Metadata from OpenAlex; Crossref was not reachable.",
+    "removedFromReadme": [
+      {
+        "entry": "TweetNaCl.js (https://tweetnacl.js.org/)",
+        "reason": "A JavaScript cryptography library homepage that this lab does not use; not reading on the Double Ratchet."
+      },
+      {
+        "entry": "RFC 5869 and the Signal Double Ratchet specification (hand-written README list)",
+        "reason": "Already in src/reading.json; the generated list replaces the hand-written one."
+      },
+      {
+        "entry": "OTR Protocol (https://otr.im/)",
+        "reason": "Replaced by the off-the-record messaging paper, doi:10.1145/1029179.1029200."
+      }
+    ]
+  }
 }

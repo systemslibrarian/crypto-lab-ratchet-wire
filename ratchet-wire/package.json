@@ -5,6 +5,11 @@
   "license": "MIT",
   "description": "Educational interactive visualization of the Double Ratchet algorithm (not for production use).",
   "type": "module",
+  "readingTargets": [
+    { "file": "README.md", "format": "markdown" },
+    { "file": "../README.md", "format": "markdown" },
+    { "file": "index.html", "format": "html" }
+  ],
   "scripts": {
     "dev": "vite",
     "build": "npm run reading:check && npm run test:publish-request && npm run test:workflow-controls && npm run test:compiler-config && tsc && vite build",
