@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { auditControlNames, formatControlNameFailures } from './control-names';
+import { settle } from './gate';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('.');
@@ -80,6 +81,8 @@ test('hybrid panels remain readable and accessible at phone and desktop widths',
       await page.click(`#tab-${tab}`);
       await expect(page.locator(`#${tab}`)).toBeVisible();
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      // The panel fades in over 0.2 s. Measured part-way, its text has a colour no reader is left with.
+      await settle(page);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       expect(results.violations).toEqual([]);
       // axe's `label` rule accepts a bare `placeholder` as an accessible name, so a
