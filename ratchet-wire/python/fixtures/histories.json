@@ -1,0 +1,126 @@
+{
+ "about": "Conversations with answers worked out by hand from the Double Ratchet specification, sections 2.2 to 2.6 and 3.5. The page and the kit both have to reproduce them. The answers are in the order of the list messages.",
+ "messages": ["red", "blue", "green", "gold", "grey", "pink", "teal", "brown"],
+ "histories": [
+  {
+   "why": "Bob's phone is copied before the first message arrives. Its private key opens Alice's first chain. Bob makes a new key pair when red arrives, and everything later is safe.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "copy_state", "phone": "Bob"},
+    {"event": "send", "by": "Alice", "message": "blue"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Bob", "message": "green"},
+    {"event": "receive", "by": "Alice", "message": "green"},
+    {"event": "send", "by": "Alice", "message": "gold"},
+    {"event": "receive", "by": "Bob", "message": "blue"},
+    {"event": "receive", "by": "Bob", "message": "gold"},
+    {"event": "send", "by": "Bob", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "pink"},
+    {"event": "receive", "by": "Alice", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "send", "by": "Bob", "message": "brown"}
+   ],
+   "readable": [true, true, false, false, false, false, false, false]
+  },
+  {
+   "why": "The copied private key also opens the next chain of the other phone (green and grey). Bob's new key pair, made when green arrives, ends the access.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Bob", "message": "blue"},
+    {"event": "receive", "by": "Alice", "message": "blue"},
+    {"event": "copy_state", "phone": "Bob"},
+    {"event": "send", "by": "Alice", "message": "green"},
+    {"event": "send", "by": "Bob", "message": "gold"},
+    {"event": "receive", "by": "Bob", "message": "green"},
+    {"event": "send", "by": "Alice", "message": "grey"},
+    {"event": "send", "by": "Bob", "message": "pink"},
+    {"event": "receive", "by": "Alice", "message": "gold"},
+    {"event": "receive", "by": "Alice", "message": "pink"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "receive", "by": "Bob", "message": "grey"},
+    {"event": "send", "by": "Bob", "message": "brown"}
+   ],
+   "readable": [false, false, true, true, true, false, false, false]
+  },
+  {
+   "why": "Red and blue are late. Bob's phone stored their keys when green arrived, and the copy holds the stored keys.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "send", "by": "Alice", "message": "blue"},
+    {"event": "send", "by": "Alice", "message": "green"},
+    {"event": "receive", "by": "Bob", "message": "green"},
+    {"event": "copy_state", "phone": "Bob"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Bob", "message": "gold"},
+    {"event": "receive", "by": "Alice", "message": "gold"},
+    {"event": "send", "by": "Alice", "message": "grey"},
+    {"event": "receive", "by": "Bob", "message": "grey"},
+    {"event": "send", "by": "Bob", "message": "pink"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "receive", "by": "Alice", "message": "pink"},
+    {"event": "send", "by": "Alice", "message": "brown"}
+   ],
+   "readable": [true, true, false, true, true, false, true, false]
+  },
+  {
+   "why": "Alice's phone is copied. Green is still on its way, so the copied receiving chain leads to its key. Alice had already sent gold, so that key is gone.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Bob", "message": "blue"},
+    {"event": "send", "by": "Bob", "message": "green"},
+    {"event": "receive", "by": "Alice", "message": "blue"},
+    {"event": "send", "by": "Alice", "message": "gold"},
+    {"event": "copy_state", "phone": "Alice"},
+    {"event": "receive", "by": "Bob", "message": "gold"},
+    {"event": "send", "by": "Bob", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "pink"},
+    {"event": "receive", "by": "Alice", "message": "green"},
+    {"event": "receive", "by": "Alice", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "send", "by": "Bob", "message": "brown"}
+   ],
+   "readable": [false, false, true, false, true, true, false, true]
+  },
+  {
+   "why": "Blue is late and belongs to an older chain. Its key was stored when the new chain began.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "send", "by": "Alice", "message": "blue"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Bob", "message": "green"},
+    {"event": "receive", "by": "Alice", "message": "green"},
+    {"event": "send", "by": "Alice", "message": "gold"},
+    {"event": "receive", "by": "Bob", "message": "gold"},
+    {"event": "copy_state", "phone": "Bob"},
+    {"event": "receive", "by": "Bob", "message": "blue"},
+    {"event": "send", "by": "Bob", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "pink"},
+    {"event": "receive", "by": "Alice", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "receive", "by": "Bob", "message": "teal"},
+    {"event": "send", "by": "Bob", "message": "brown"}
+   ],
+   "readable": [false, true, false, false, true, true, true, false]
+  },
+  {
+   "why": "Only Alice writes. No new chain ever begins, so the attacker keeps reading until the end.",
+   "history": [
+    {"event": "send", "by": "Alice", "message": "red"},
+    {"event": "receive", "by": "Bob", "message": "red"},
+    {"event": "send", "by": "Alice", "message": "blue"},
+    {"event": "receive", "by": "Bob", "message": "blue"},
+    {"event": "copy_state", "phone": "Bob"},
+    {"event": "send", "by": "Alice", "message": "green"},
+    {"event": "send", "by": "Alice", "message": "gold"},
+    {"event": "send", "by": "Alice", "message": "grey"},
+    {"event": "send", "by": "Alice", "message": "pink"},
+    {"event": "send", "by": "Alice", "message": "teal"},
+    {"event": "receive", "by": "Bob", "message": "green"},
+    {"event": "send", "by": "Alice", "message": "brown"}
+   ],
+   "readable": [false, false, true, true, true, true, true, true]
+  }
+ ]
+}

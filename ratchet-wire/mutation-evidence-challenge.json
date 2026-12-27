@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T22:06:35.595Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "e584743cbf0640e83c87d8a217019d85578fb8499e29572dc5e4fc9dbffd10f1",
+  "baselineArtifactSha256": "47930ced36627212cb0036ed1df8695249a5ae655ae5d2fda90ddbd8e62a5f34",
+  "restoredArtifactSha256": "47930ced36627212cb0036ed1df8695249a5ae655ae5d2fda90ddbd8e62a5f34",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "6abf7ecc5acbd36a975ba6bf1cbdcf428f698a2ddfe6ef60e7c0aecd9375bc54",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "11ca73ee759ad1ea7d6bf68239f0cc098314bbe3a5c65dbab58073dd94be82c4",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "the attacker does not get the stored keys",
+      "file": "src/challenge/copied-phone.ts",
+      "artifactSha256": "56247528a1d7f5021d8dd9a15d6c3e38b088dc1660a1d46d6a9373f3bf953b4d",
+      "failedTest": "reproduces every conversation that was worked out by hand, with the real ratchet"
+    },
+    {
+      "name": "the attacker does not get the sending chain of the copied phone",
+      "file": "src/challenge/copied-phone.ts",
+      "artifactSha256": "770beb02a80ed3f4eb1a2383d80ca3fd647fd7c970267383914d2abc3ac3f3ed",
+      "failedTest": "reproduces every conversation that was worked out by hand, with the real ratchet"
+    },
+    {
+      "name": "the phone is copied at the end and not at its moment",
+      "file": "src/challenge/copied-phone.ts",
+      "artifactSha256": "86de1aebbb1c30090fc21cf9b81b86da3eea47a0d46a05f9ae9fbc9377c37632",
+      "failedTest": "reproduces every conversation that was worked out by hand, with the real ratchet"
+    }
+  ],
+  "allKilled": true
+}

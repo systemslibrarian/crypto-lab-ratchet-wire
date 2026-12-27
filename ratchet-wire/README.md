@@ -39,6 +39,9 @@ Ratchet Wire demonstrates:
   simulation does not guarantee secure erasure.
 - **Break-In Recovery** — compromise Bob's keys, then watch a DH ratchet lock the
   attacker out.
+- **Challenge** — write a Python program that predicts which messages an attacker can read after
+  it copied all the keys of one phone, and measure it over fresh conversations. The rules and the
+  predicted results are in the [main README](../README.md#challenge-predict-what-a-copied-phone-can-still-read).
 
 ## Running Locally
 
@@ -177,6 +180,13 @@ Tests verify:
 - Accepted one-time prekeys are consumed; last-resort keys remain reusable
 - Hybrid sessions preserve identity-associated data across DH and skipped-message paths
 - An entirely substituted valid bundle is accepted without external identity verification, demonstrating why valid signatures do not authenticate an unpinned identity
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm run test:run` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Key Insights
 

@@ -285,6 +285,17 @@
             >
               <span class="exhibit-strip-num" aria-hidden="true">08</span> Test Yourself
             </button>
+            <button
+              class="tab-btn exhibit-strip-item"
+              data-tab="challenge"
+              role="tab"
+              id="tab-challenge"
+              aria-selected="false"
+              aria-controls="challenge"
+              tabindex="-1"
+            >
+              <span class="exhibit-strip-num" aria-hidden="true">09</span> Challenge
+            </button>
           </div>
         </nav>
 
@@ -1112,6 +1123,9 @@ SK = HKDF( DH1 ‖ DH2 ‖ DH3 ‖ DH4 )  ← DH4 uses the one-time pre-key
               </div>
             </div>
           </div>
+
+          <!-- Tab 9: the Challenge. src/student-challenge.ts fills it after the app has started. -->
+          <div id="challenge" class="tab-content" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></div>
         </main>
       </div>
 

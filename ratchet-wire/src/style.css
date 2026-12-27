@@ -360,6 +360,49 @@ a:hover {
   display: block;
 }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1rem 0 0; border: 1px solid var(--color-alice); background: var(--color-bg-light); }
+.cl-hero + .challenge-callout a { color: var(--color-alice); font-weight: 700; }
+#challenge {
+  --student-accent: var(--color-alice);
+  --student-accent-hover: #a5d6ff;
+  --student-accent-ink: var(--color-on-alice);
+  --student-bg: var(--color-bg);
+  --student-bg-raised: #1c2129;
+  --student-surface: var(--color-bg-light);
+  --student-surface-2: #1f262e;
+  --student-surface-3: #272e37;
+  --student-border: var(--color-border);
+  --student-border-strong: #7d8590;
+  --student-text: var(--color-text);
+  --student-text-dim: #c6ccd4;
+  --student-text-muted: var(--color-text-secondary);
+  --student-neutral: var(--color-text-secondary);
+  --student-neutral-bg: #1c2129;
+  --student-ok: var(--color-success);
+  --student-ok-bg: #10271a;
+  --student-ok-ink: var(--color-text);
+  --student-warning: var(--color-warning);
+  --student-warning-bg: #2a2412;
+  --student-alarm: var(--color-danger);
+  --student-alarm-bg: #2d1a1b;
+  --student-alarm-ink: var(--color-text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-sans);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-light);
+  margin: 1.5rem 0;
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
+
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

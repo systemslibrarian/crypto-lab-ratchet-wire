@@ -15,7 +15,30 @@ Ratchet Wire is a browser-based demonstration of the classical Double Ratchet wi
 
 **[systemslibrarian.github.io/crypto-lab-ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/)**
 
-The demo lets you switch between Conversation, Session Handshake, Out of Order, Ratchet State, Forward Secrecy, Break-In Recovery, How It Works, and Test Yourself tabs while sending messages as Alice or Bob and watching the live root-key and chain-key state update. The Key State panel includes a convergence check proving both parties independently derived identical chain keys, and the live message-key timeline marks every DH ratchet with the root key it replaced. A guided tour and a reactive coach narrate each cryptographic event, and the Test Yourself tab closes the loop with an instant-feedback quiz. The setup controls switch between classical and hybrid sessions and select a one-time or last-resort KEM prekey. Starting a selected setup resets the conversation and exercises. The Session Handshake tab exposes the real DH/KEM derivation and an altered-ciphertext rejection experiment.
+The demo lets you switch between Conversation, Session Handshake, Out of Order, Ratchet State, Forward Secrecy, Break-In Recovery, How It Works, Test Yourself, and Challenge tabs while sending messages as Alice or Bob and watching the live root-key and chain-key state update. The Key State panel includes a convergence check proving both parties independently derived identical chain keys, and the live message-key timeline marks every DH ratchet with the root key it replaced. A guided tour and a reactive coach narrate each cryptographic event, and the Test Yourself tab closes the loop with an instant-feedback quiz. The setup controls switch between classical and hybrid sessions and select a one-time or last-resort KEM prekey. Starting a selected setup resets the conversation and exercises. The Session Handshake tab exposes the real DH/KEM derivation and an altered-ciphertext rejection experiment.
+
+## Challenge: Predict What a Copied Phone Can Still Read
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| the names of eight messages and a history of `send`, `receive` and `copy_state` steps for two phones | a list of eight answers, in the order of the names: `True` if the attacker can read the message |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays the conversation with the same Double Ratchet code as the exhibits, copies all the keys of one phone at the named moment, and lets the attacker try every recorded message.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It numbers the chains. The copied private key opens one chain of the other phone more than the phone knew. After that, new keys shut the attacker out. |
+| The starter, which answers `False` for every message | none | In every game at least two messages can be read. |
+| A program that forgets the next chain | none | Every conversation has a message that only the copied private key opens. |
+| The best guess without the history | 1 in 238 | The answers are drawn first. The 238 lists with at least two `True` and two `False` are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about an attacker that copies one phone once and then only listens.
+
+The rules of the game are in `ratchet-wire/src/challenge/copied-phone.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ratchet-wire-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it seals the messages with HMAC-SHA-256 instead of AES-GCM. Its source is in [`ratchet-wire/python/`](ratchet-wire/python/), with its own [README](ratchet-wire/python/README.md).
 
 ## What Can Go Wrong
 

@@ -46,9 +46,9 @@ test('the real compiler retains strictness, DOM/bundler settings and the Node in
   for (const name of ['strict', 'noUnusedLocals', 'noUnusedParameters', 'noFallthroughCasesInSwitch', 'noEmit']) {
     assert.equal(config.compilerOptions[name], true, name);
   }
-  assert.equal(config.compilerOptions.target, 'es2020');
+  assert.equal(config.compilerOptions.target, 'es2022');
   assert.equal(config.compilerOptions.moduleResolution, 'bundler');
-  assert.deepEqual(config.compilerOptions.lib, ['es2020', 'dom', 'dom.iterable']);
+  assert.deepEqual(config.compilerOptions.lib, ['es2022', 'dom', 'dom.iterable']);
   assert.ok(config.files.some(filename => path.resolve(root, filename) === path.join(root, 'src', '__tests__', 'app.integration.test.ts')));
   const manifest = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.ok(manifest.devDependencies['@types/node'], 'Node types must be a direct dependency');

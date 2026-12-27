@@ -1719,5 +1719,13 @@ export class RatchetWireApp {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  void new RatchetWireApp().init();
+  void new RatchetWireApp().init().then(async () => {
+    // Loaded here and not at the top, because the tests import this file to start the app alone.
+    // After init(), because the guide chooses a tab at the end of it and a #challenge link must win.
+    const { mountRatchetWireChallenge } = await import('./student-challenge');
+    const tab = document.getElementById('tab-challenge')!;
+    mountRatchetWireChallenge(document.getElementById('challenge')!, () => {
+      if (tab.getAttribute('aria-selected') !== 'true') tab.click();
+    });
+  });
 });

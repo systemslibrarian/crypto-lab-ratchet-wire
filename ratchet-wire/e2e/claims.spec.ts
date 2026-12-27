@@ -137,9 +137,12 @@ test.describe('Owl / Signal research note (ePrint 2026/3014)', () => {
     expect((await footer.innerText()).replace(/\s+/g, ' ').trim()).toBe(
       'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
     );
-    await expect(page.locator('.exhibit-strip-num')).toHaveText(['01', '02', '03', '04', '05', '06', '07', '08']);
+    await expect(page.locator('.exhibit-strip-num')).toHaveText(['01', '02', '03', '04', '05', '06', '07', '08', '09']);
     await footer.evaluate(el => el.remove());
     await page.evaluate(() => document.querySelectorAll('.exhibit-strip-num').forEach((n) => n.remove()));
+    // The Challenge (27 December 2026) has its own tests in challenge.spec.ts.
+    await expect(page.locator('.challenge-callout')).toHaveCount(1);
+    await page.evaluate(() => document.querySelectorAll('.challenge-callout, #tab-challenge, #challenge').forEach((n) => n.remove()));
     const raw = await page.evaluate(
       `(${removeOwlNote.toString()})(), (${flattenSelects.toString()})(), document.body.innerText`,
     );

@@ -1,8 +1,15 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vitest/config'
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide'
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit'
 
 export default defineConfig({
   base: '/crypto-lab-ratchet-wire/',
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'ratchet-wire-python-kit.zip', prefix: 'ratchet-wire-python-kit' })
+  ],
   server: {
     port: 5173,
     strictPort: true

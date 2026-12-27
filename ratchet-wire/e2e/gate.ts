@@ -259,7 +259,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // The `hidden` attribute really removes an element. `[hidden]` has specificity
   // (0,1,0) — identical to a class — so any later `.foo { display: … }` beats it
-  // and the attribute silently does nothing. This lab hides seven of its eight
+  // and the attribute silently does nothing. This lab hides eight of its nine
   // tab panels that way, plus `#guide-reopen`, `#mitm-result`, `#coach`,
   // `#quiz-retry` and the three `.sim-state` blocks. Measured from a live
   // element rather than inferred from the CSS.
@@ -272,7 +272,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
       probe.remove()
       return display
     }),
-    'the hidden attribute must actually hide (it is how seven of the eight tab panels are hidden)',
+    'the hidden attribute must actually hide (it is how eight of the nine tab panels are hidden)',
   ).toBe('none')
 
   // Both skip links point at ids that exist. axe's skip-link rule is
@@ -690,8 +690,8 @@ export async function scan(page: Page, label: string): Promise<void> {
 
 // ── The drive ───────────────────────────────────────────────────────────────
 
-/** The eight tabs, in the order the tablist renders them. */
-const TABS = ['conversation', 'x3dh', 'ooo', 'state', 'fs', 'compromise', 'about', 'quiz'] as const
+/** The nine tabs, in the order the tablist renders them. */
+const TABS = ['conversation', 'x3dh', 'ooo', 'state', 'fs', 'compromise', 'about', 'quiz', 'challenge'] as const
 
 /** Each guided-tour step's title and the tab it drives, asserted rather than assumed. */
 const GUIDE_STEPS: ReadonlyArray<{ title: string; tab: string }> = [
