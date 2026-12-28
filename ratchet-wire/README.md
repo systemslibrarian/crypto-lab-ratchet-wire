@@ -192,9 +192,9 @@ The Challenge adds:
 
 ### Why Forward Secrecy Matters
 
-If an attacker compromises a root key on Monday, they can read:
-- Messages from Monday onward (until next DH ratchet)
-- Messages from that moment forward in the conversation
+If an attacker copies the chain keys in one phone on Monday, they can read:
+- Later messages in those chains (until the next DH ratchet)
+- Late messages from before the copy, if the phone still stores their skipped keys and the attacker copied those too
 
 But they **cannot** read:
 - Messages from before the compromise (message keys were deleted)
@@ -205,7 +205,8 @@ But they **cannot** read:
 The DH ratchet ensures that:
 - Even with a compromised root key, the attacker is locked out after each ratchet step
 - Recovery is automatic — no manual key exchange needed
-- The protocol recovers after **one message** in the new direction
+- The protocol recovers after **one message** in the new direction, if the attacker has only the root key and the chain keys
+- An attacker who also copied the current private ratchet key can read one more chain of the other party. The new key pair that the phone makes when this chain arrives shuts the attacker out
 
 ### Domain Separation
 
